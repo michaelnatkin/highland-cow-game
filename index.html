@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highland Quest: The Legend of Hamish McFluff</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="title-screen">
+            <div id="title-art">
+                <pre id="ascii-title">
+    ╔═══════════════════════════════════════════════════════════════╗
+    ║                                                               ║
+    ║   ██╗  ██╗██╗ ██████╗ ██╗  ██╗██╗      █████╗ ███╗   ██╗██████╗  ║
+    ║   ██║  ██║██║██╔════╝ ██║  ██║██║     ██╔══██╗████╗  ██║██╔══██╗ ║
+    ║   ███████║██║██║  ███╗███████║██║     ███████║██╔██╗ ██║██║  ██║ ║
+    ║   ██╔══██║██║██║   ██║██╔══██║██║     ██╔══██║██║╚██╗██║██║  ██║ ║
+    ║   ██║  ██║██║╚██████╔╝██║  ██║███████╗██║  ██║██║ ╚████║██████╔╝ ║
+    ║   ╚═╝  ╚═╝╚═╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═════╝  ║
+    ║                                                               ║
+    ║           ██████╗ ██╗   ██╗███████╗███████╗████████╗           ║
+    ║          ██╔═══██╗██║   ██║██╔════╝██╔════╝╚══██╔══╝           ║
+    ║          ██║   ██║██║   ██║█████╗  ███████╗   ██║              ║
+    ║          ██║▄▄ ██║██║   ██║██╔══╝  ╚════██║   ██║              ║
+    ║          ╚██████╔╝╚██████╔╝███████╗███████║   ██║              ║
+    ║           ╚══▀▀═╝  ╚═════╝ ╚══════╝╚══════╝   ╚═╝              ║
+    ║                                                               ║
+    ║        🐄 The Legend of Hamish McFluff 🐄                      ║
+    ║                                                               ║
+    ╚═══════════════════════════════════════════════════════════════╝
+                </pre>
+            </div>
+            <p id="title-subtitle">A Sierra-Style Adventure in the Scottish Highlands</p>
+            <p id="start-prompt">Press SPACE or click to begin your adventure...</p>
+            <div id="title-cow">
+                <pre>
+                            /\     /\
+                           (  \._./ )
+                            \     /
+                         ___/  |  \___
+                        /  /|  |  |\  \
+                       (  / |  |  | \  )
+                        \/  |__|__|  \/
+                         \__________/
+                          |__|  |__|
+                </pre>
+            </div>
+        </div>
+        
+        <div id="game-screen" class="hidden">
+            <div id="scene-container">
+                <img id="scene-image" src="" alt="Game Scene">
+                <div id="scene-overlay"></div>
+            </div>
+            
+            <div id="text-area">
+                <div id="game-text"></div>
+            </div>
+            
+            <div id="inventory-bar">
+                <span id="inventory-label">Inventory:</span>
+                <div id="inventory-items"></div>
+            </div>
+            
+            <div id="parser-container">
+                <span id="prompt">&gt;</span>
+                <input type="text" id="parser-input" placeholder="Type your command here..." autocomplete="off">
+            </div>
+            
+            <div id="status-bar">
+                <span id="score">Score: 0 of 100</span>
+                <span id="location-name">MacDuff Farm</span>
+            </div>
+        </div>
+        
+        <div id="win-screen" class="hidden">
+            <div id="win-content">
+                <h1>🏆 CONGRATULATIONS! 🏆</h1>
+                <pre id="win-cow">
+                   \  ^__^
+                    \ (oo)\_______
+                      (__)\       )\/\
+                          ||----w |
+                          ||     ||
+                   HAMISH IS FREE!
+                </pre>
+                <p id="final-score"></p>
+                <p>You have rescued Hamish McFluff and brought justice to the Highlands!</p>
+                <p>Baron Blackfleece has been defeated, and peace returns to Glenmoorie.</p>
+                <button id="play-again">Play Again</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

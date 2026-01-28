@@ -1,0 +1,350 @@
+/* Highland Quest - EGA Style Adventure Game */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* EGA 16-color palette */
+    --ega-black: #000000;
+    --ega-blue: #0000AA;
+    --ega-green: #00AA00;
+    --ega-cyan: #00AAAA;
+    --ega-red: #AA0000;
+    --ega-magenta: #AA00AA;
+    --ega-brown: #AA5500;
+    --ega-light-gray: #AAAAAA;
+    --ega-dark-gray: #555555;
+    --ega-light-blue: #5555FF;
+    --ega-light-green: #55FF55;
+    --ega-light-cyan: #55FFFF;
+    --ega-light-red: #FF5555;
+    --ega-light-magenta: #FF55FF;
+    --ega-yellow: #FFFF55;
+    --ega-white: #FFFFFF;
+}
+
+body {
+    background-color: var(--ega-black);
+    color: var(--ega-light-gray);
+    font-family: 'Press Start 2P', monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#game-container {
+    width: 640px;
+    height: 480px;
+    background-color: var(--ega-black);
+    border: 4px solid var(--ega-brown);
+    position: relative;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Title Screen */
+#title-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, var(--ega-blue) 0%, var(--ega-black) 100%);
+    cursor: pointer;
+}
+
+#ascii-title {
+    font-size: 5px;
+    color: var(--ega-yellow);
+    line-height: 1.2;
+    text-shadow: 2px 2px var(--ega-brown);
+}
+
+#title-subtitle {
+    color: var(--ega-light-cyan);
+    font-size: 8px;
+    margin: 10px 0;
+}
+
+#start-prompt {
+    color: var(--ega-white);
+    font-size: 8px;
+    animation: blink 1s infinite;
+    margin: 15px 0;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+#title-cow {
+    color: var(--ega-brown);
+    font-size: 8px;
+    margin-top: 10px;
+}
+
+#title-cow pre {
+    font-family: monospace;
+    line-height: 1.1;
+}
+
+/* Game Screen */
+#game-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#scene-container {
+    width: 100%;
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--ega-blue);
+}
+
+#scene-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+#scene-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Text Area */
+#text-area {
+    height: 100px;
+    background-color: var(--ega-black);
+    border-top: 2px solid var(--ega-brown);
+    border-bottom: 2px solid var(--ega-brown);
+    padding: 8px;
+    overflow-y: auto;
+}
+
+#game-text {
+    font-size: 9px;
+    line-height: 1.6;
+    color: var(--ega-light-gray);
+}
+
+#game-text .highlight {
+    color: var(--ega-yellow);
+}
+
+#game-text .error {
+    color: var(--ega-light-red);
+}
+
+#game-text .success {
+    color: var(--ega-light-green);
+}
+
+#game-text .info {
+    color: var(--ega-light-cyan);
+}
+
+#game-text .dialogue {
+    color: var(--ega-light-magenta);
+}
+
+/* Inventory Bar */
+#inventory-bar {
+    height: 36px;
+    background-color: var(--ega-dark-gray);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 8px;
+    border-bottom: 2px solid var(--ega-brown);
+}
+
+#inventory-label {
+    font-size: 8px;
+    color: var(--ega-yellow);
+}
+
+#inventory-items {
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+.inventory-item {
+    background-color: var(--ega-blue);
+    color: var(--ega-white);
+    padding: 4px 8px;
+    font-size: 7px;
+    border: 1px solid var(--ega-light-blue);
+    cursor: default;
+    white-space: nowrap;
+}
+
+.inventory-item:hover {
+    background-color: var(--ega-light-blue);
+}
+
+/* Parser Input */
+#parser-container {
+    height: 28px;
+    background-color: var(--ega-black);
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 8px;
+}
+
+#prompt {
+    color: var(--ega-light-green);
+    font-size: 10px;
+}
+
+#parser-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--ega-white);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    caret-color: var(--ega-light-green);
+}
+
+#parser-input::placeholder {
+    color: var(--ega-dark-gray);
+    font-size: 7px;
+}
+
+/* Status Bar */
+#status-bar {
+    height: 24px;
+    background-color: var(--ega-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 8px;
+}
+
+#score {
+    color: var(--ega-yellow);
+}
+
+#location-name {
+    color: var(--ega-white);
+}
+
+/* Win Screen */
+#win-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, var(--ega-green) 0%, var(--ega-black) 100%);
+    text-align: center;
+    padding: 20px;
+}
+
+#win-content h1 {
+    color: var(--ega-yellow);
+    font-size: 14px;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px var(--ega-brown);
+}
+
+#win-cow {
+    color: var(--ega-brown);
+    font-size: 10px;
+    margin: 15px 0;
+    font-family: monospace;
+}
+
+#win-screen p {
+    font-size: 8px;
+    color: var(--ega-light-cyan);
+    margin: 8px 0;
+    max-width: 90%;
+}
+
+#final-score {
+    color: var(--ega-yellow) !important;
+    font-size: 10px !important;
+}
+
+#play-again {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    background-color: var(--ega-red);
+    color: var(--ega-white);
+    border: 2px solid var(--ega-light-red);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#play-again:hover {
+    background-color: var(--ega-light-red);
+    transform: scale(1.05);
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+/* Scrollbar styling */
+#text-area::-webkit-scrollbar {
+    width: 8px;
+}
+
+#text-area::-webkit-scrollbar-track {
+    background: var(--ega-black);
+}
+
+#text-area::-webkit-scrollbar-thumb {
+    background: var(--ega-brown);
+}
+
+#text-area::-webkit-scrollbar-thumb:hover {
+    background: var(--ega-yellow);
+}
+
+/* CRT scanline effect (optional enhancement) */
+#game-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+}
